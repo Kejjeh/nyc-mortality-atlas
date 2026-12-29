@@ -1,11 +1,24 @@
 # NYC Mortality Atlas
 
-[Open the interactive dashboard](https://kejjeh.github.io/nyc-mortality-atlas/).
+[Open the city trend explorer](https://kejjeh.github.io/nyc-mortality-atlas/) · [Open the original 2021 benchmark](https://kejjeh.github.io/nyc-mortality-atlas/baseline.html)
 
-Compare 2021 homicide and vehicle death rates across NYC, New York State, the nine-state Census Northeast, the United States, London, Toronto and selected countries. Explore the separate NYC series from 2004 through 2025. The dashboard includes the regional state inputs, population denominators, definitions and linked sources.
+Compare annual homicide and road deaths for the ten most populous U.S. incorporated places, ten most populous UN urban areas, New Haven, London and Toronto. Selection uses July 2025 population rankings from the U.S. Census Bureau (Vintage 2025, table 5) and UN World Urbanization Prospects 2025 (table A4). Source review date: December 28, 2026. The latest full calendar year is 2025. Coverage varies by city and cause.
 
-The combined measure adds the two crude rates. Differences in residence versus incident location, source coverage and mortality estimation limit comparisons across reporting systems. China appears in the vehicle-only comparison.
+## Explore
 
-## Running locally
+Choose up to three cities, a date range, counts or crude rates, and either cause or their sum. The trend chart preserves missing years. The snapshot can compare each city's latest reading, the end year, or the latest year shared by every member of a cohort. The cause composition uses same-year counts. The annual table and CSV contain the inputs and links.
 
-Open `index.html` in a browser. Data and chart logic are embedded in the file. GitHub Pages serves the repository root on `main`.
+Most large U.S. city series begin in 2018. Homicides come from year-end police returns, with source-specific revisions. San Diego uses the local murder category for 2024–25 to exclude traffic-related offenses. Road deaths through 2024 generally use each year's NHTSA large-city table. State and local releases extend coverage through 2025, with series breaks identified on charts. NYC retains its 2004–25 local NYPD and DOT series. New Haven uses Connecticut OPM murder counts through 2024, a police briefing for 2025, and a secondary FARS city tabulation for 2020–24. Its mayor described the 2025 crash toll approximately.
+
+## Data and comparability
+
+All source links and reporting areas are in `data.js`. Each row identifies the city, calendar year, homicide count (`h`), road death count (`t`), resident denominator (`p`) and their respective source keys (`hs`, `ts`, `ps`). Optional `tr` supplies a published road rate. `noHRate` and `noSum` identify incompatible coverage. Null means no eligible value was verified. A city's selection population is never used as a substitute denominator.
+
+Rates are crude and expressed per 100,000 residents. The combined statistic is an arithmetic index built from both observations for the same jurisdiction and year. Source definitions, incident versus residence basis and population vintages differ. Rankings apply only to eligible places shown. For a time comparison use the same metric, units and source coverage. Purely count-based charts describe the burden and are sensitive to population size.
+
+## Run or update
+
+Open `index.html` directly in a modern browser. The dashboard loads local scripts and CSS without a backend, package installation or external chart services. GitHub Pages serves the root of `main`. The original dashboard and its sources remain in `baseline.html`.
+
+To refresh, check the dated publications in the source registry. Add only completed years, verify the reporting unit and boundaries, and record the population source or a directly reported rate. Keep unavailable components null. Add a methodological note and mark discontinuities in `changedBasis` if the source definition changes. Check both year modes, missing-data behavior and exported values before publishing.
+

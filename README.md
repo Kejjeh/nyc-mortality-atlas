@@ -6,13 +6,13 @@ Compare annual homicide and road deaths for the ten most populous U.S. incorpora
 
 ## Explore
 
-Choose up to three cities, a date range, counts or crude rates, and either cause or their sum. The trend chart preserves missing years. The snapshot can compare each city's latest reading, the end year, or the latest year shared by every member of a cohort. The cause composition uses same-year counts. The annual table and CSV contain the inputs and links.
+Choose up to three cities, a date range, counts or crude rates, and either cause or their sum. The trend chart preserves missing years. The snapshot can compare each city's latest reading, the end year, or the latest year shared by every member of a cohort. The city-by-year heatmap displays the entire cohort on one color scale. The cause composition uses same-year counts. The annual table and CSV contain the inputs and links.
 
 Most large U.S. city series begin in 2018. Homicides come from year-end police returns, with source-specific revisions. San Diego uses the local murder category for 2024–25 to exclude traffic-related offenses. Road deaths through 2024 generally use each year's NHTSA large-city table. State and local releases extend coverage through 2025, with series breaks identified on charts. NYC retains its 2004–25 local NYPD and DOT series. New Haven uses Connecticut OPM murder counts through 2024, a police briefing for 2025, and a secondary FARS city tabulation for 2020–24. Its mayor described the 2025 crash toll approximately.
 
 ## Data and comparability
 
-All source links and reporting areas are in `data.js`. Each row identifies the city, calendar year, homicide count (`h`), road death count (`t`), resident denominator (`p`) and their respective source keys (`hs`, `ts`, `ps`). Optional `tr` supplies a published road rate. `noHRate` and `noSum` identify incompatible coverage. Null means no eligible value was verified. A city's selection population is never used as a substitute denominator.
+All source links and reporting areas are in `data.js`. Each row identifies the city, calendar year, homicide count (`h`), road death count (`t`), resident denominator (`p`) and their respective source keys (`hs`, `ts`, `ps`). Optional `hr` and `tr` supply published homicide and road rates. An observation can override the default reporting area. `noHRate` and `noSum` identify incompatible coverage. Null means no eligible value was verified. A city's selection population is never used as a substitute denominator.
 
 Rates are crude and expressed per 100,000 residents. The combined statistic is an arithmetic index built from both observations for the same jurisdiction and year. Source definitions, incident versus residence basis and population vintages differ. Rankings apply only to eligible places shown. For a time comparison use the same metric, units and source coverage. Purely count-based charts describe the burden and are sensitive to population size.
 

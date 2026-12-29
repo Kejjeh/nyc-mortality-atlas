@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>City mortality trends · NYC Mortality Atlas</title>
 <meta name="description" content="Compare city homicide and road deaths over time across the largest US and world cities, New Haven, London and Toronto. Explore annual counts, rates and original sources.">
-<link rel="stylesheet" href="atlas.css">
-<script defer src="data.js"></script><script defer src="atlas.js"></script>
+<link rel="stylesheet" href="atlas.css?v=2">
+<script defer src="data.js?v=2"></script><script defer src="atlas.js?v=2"></script>
 </head>
 <body>
 <header><div class="wrap mast"><a class="brand" href="./"><span class="brandmark" aria-hidden="true">↗</span> NYC Mortality Atlas</a><nav aria-label="Main"><a href="#compare">Trends</a><a href="#snapshot">City snapshot</a><a href="#records">Data</a><a href="baseline.html">2021 benchmark ↗</a></nav></div></header>
@@ -19,6 +19,7 @@
 </section>
 <section class="panel" id="snapshot"><div class="titleline"><h2>City snapshot</h2></div><div class="toolbar"><label>City group<select id="cohort"><option>United States</option><option>World top ten</option><option>Original peers</option><option>All cities</option></select></label><label>Observation year<select id="cut"><option value="latest">Latest available per city</option><option value="common">Latest year shared by all</option><option value="end">End of selected period</option></select></label></div>
 <p id="rankInfo" class="note"></p><div class="rankLayout"><div id="ranking"></div><aside><h3>Deaths by cause</h3><p id="mixNote" class="note"></p><div class="legend"><span><i class="sq homicide"></i>Homicide</span><span><i class="sq road"></i>Road</span></div><div id="mix"></div></aside></div><details id="missingPanel"><summary id="missingTitle"></summary><p id="missing" class="note"></p></details>
+<details open class="heatPanel"><summary>City-by-year heatmap</summary><p id="heatNote" class="note"></p><div class="scroll" tabindex="0" aria-label="Scrollable city-by-year heatmap"><table class="heat"><thead id="heatHead"></thead><tbody id="heatBody"></tbody></table></div></details>
 </section>
 <section class="panel" id="records"><div class="titleline"><h2>Data behind the graphs</h2><button id="csv">Download selected cities · CSV</button></div><p class="note">Annual records for the selected cities and date range. Source links identify the numerator and denominator for each row.</p><div id="cityNotes"></div><details><summary>Annual counts, rates and sources</summary><div class="scroll"><table><thead><tr><th>City</th><th>Year</th><th>Homicides</th><th>Road deaths</th><th>Residents</th><th>Homicide / 100k</th><th>Road / 100k</th><th>Combined / 100k</th><th>Sources</th></tr></thead><tbody id="annual"></tbody></table></div></details>
 <details><summary>Population ranks and data coverage for all 23 cities</summary><div class="scroll"><table><thead><tr><th>City</th><th>Selection</th><th>2025 rank</th><th>2025 selection population</th><th>Reporting area</th><th>Homicide count years</th><th>Road count years</th></tr></thead><tbody id="coverage"></tbody></table></div></details>

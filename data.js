@@ -111,7 +111,7 @@ const atlas = {
       "rank": 4,
       "pop": 30222000,
       "area": "Delhi police reporting area (NCT)",
-      "note": "The national road tables label the reporting area Delhi. Rates use the government’s projected population for Delhi NCT. The UN urban area extends into neighboring states. A verified city murder-victim count is available here for 2022 and 2023."
+      "note": "The national road tables label the reporting area Delhi. Rates use the government’s projected population for Delhi NCT. The UN urban area extends into neighboring states. A verified city murder-victim count is available here for 2022 through 2024."
     },
     "Shanghai": {
       "group": "World top ten",
@@ -132,7 +132,7 @@ const atlas = {
       "rank": 7,
       "pop": 25566000,
       "area": "Cairo Governorate",
-      "note": ""
+      "note": "Road deaths cover Cairo Governorate. The historical UNODC homicide submission identifies the area as Cairo without specifying a boundary. Its homicide rates are source-published."
     },
     "Manila": {
       "group": "World top ten",
@@ -153,7 +153,7 @@ const atlas = {
       "rank": 10,
       "pop": 22490000,
       "area": "Seoul Special City",
-      "note": "The city publishes rounded road mortality rates through 2024. The 2025 rate uses its year-end resident estimate."
+      "note": "The city publishes rounded road mortality rates through 2024. The 2025 rate uses its year-end resident estimate. UNODC supplies the 2011–15 homicide counts and rates. Combining the two published rates incorporates their rounding and population vintages."
     },
     "Toronto": {
       "group": "Original peers",
@@ -458,9 +458,89 @@ const atlas = {
     "M20": {
       "title": "MCCA · 2021 and 2020 year-end survey",
       "url": "https://majorcitieschiefs.com/wp-content/uploads/2022/08/MCCA-Violent-Crime-Report-2021-and-2020-Year-End.pdf"
+    },
+    "UNH": {
+      "title": "UNODC · victims of intentional homicide by city, counts and rates per 100,000",
+      "url": "https://data.unodc.org/datareport/hom-victim-city"
+    },
+    "IH24": {
+      "title": "NCRB · Crime in India 2024, table 2B.3, total murder victims (column 46)",
+      "url": "https://data.opencity.in/dataset/7d883875-921a-4820-b298-713c6219bd90/resource/46f760f4-dcf4-4f95-85c9-2225e2f7bbe8/download/vol1-crimeinindia2024.pdf#page=291"
     }
   },
   "rows": [
+    {
+      "city": "Cairo",
+      "year": 2006,
+      "h": 75,
+      "t": null,
+      "p": null,
+      "hs": "UNH",
+      "ts": null,
+      "ps": null,
+      "hr": 0.73,
+      "area": "Cairo (UNODC city submission)"
+    },
+    {
+      "city": "Cairo",
+      "year": 2007,
+      "h": 98,
+      "t": null,
+      "p": null,
+      "hs": "UNH",
+      "ts": null,
+      "ps": null,
+      "hr": 0.94,
+      "area": "Cairo (UNODC city submission)"
+    },
+    {
+      "city": "Cairo",
+      "year": 2008,
+      "h": 143,
+      "t": null,
+      "p": null,
+      "hs": "UNH",
+      "ts": null,
+      "ps": null,
+      "hr": 1.34,
+      "area": "Cairo (UNODC city submission)"
+    },
+    {
+      "city": "Cairo",
+      "year": 2009,
+      "h": 137,
+      "t": null,
+      "p": null,
+      "hs": "UNH",
+      "ts": null,
+      "ps": null,
+      "hr": 1.26,
+      "area": "Cairo (UNODC city submission)"
+    },
+    {
+      "city": "Cairo",
+      "year": 2010,
+      "h": 92,
+      "t": null,
+      "p": null,
+      "hs": "UNH",
+      "ts": null,
+      "ps": null,
+      "hr": 0.83,
+      "area": "Cairo (UNODC city submission)"
+    },
+    {
+      "city": "Cairo",
+      "year": 2011,
+      "h": 271,
+      "t": null,
+      "p": null,
+      "hs": "UNH",
+      "ts": null,
+      "ps": null,
+      "hr": 2.4,
+      "area": "Cairo (UNODC city submission)"
+    },
     {
       "city": "Cairo",
       "year": 2024,
@@ -974,10 +1054,10 @@ const atlas = {
     {
       "city": "Kolkata",
       "year": 2024,
-      "h": null,
+      "h": 57,
       "t": 191,
       "p": null,
-      "hs": null,
+      "hs": "IH24",
       "ts": "IR25",
       "ps": null
     },
@@ -1204,10 +1284,10 @@ const atlas = {
     {
       "city": "New Delhi",
       "year": 2024,
-      "h": null,
+      "h": 522,
       "t": 1551,
       "p": 21752000,
-      "hs": null,
+      "hs": "IH24",
       "ts": "IR25",
       "ps": "IP"
     },
@@ -1979,57 +2059,62 @@ const atlas = {
     {
       "city": "Seoul",
       "year": 2011,
-      "h": null,
+      "h": 83,
       "t": 435,
       "p": null,
-      "hs": null,
+      "hs": "UNH",
       "ts": "KR",
       "ps": null,
-      "tr": 4.1
+      "tr": 4.1,
+      "hr": 0.83
     },
     {
       "city": "Seoul",
       "year": 2012,
-      "h": null,
+      "h": 67,
       "t": 424,
       "p": null,
-      "hs": null,
+      "hs": "UNH",
       "ts": "KR",
       "ps": null,
-      "tr": 4.1
+      "tr": 4.1,
+      "hr": 0.67
     },
     {
       "city": "Seoul",
       "year": 2013,
-      "h": null,
+      "h": 49,
       "t": 378,
       "p": null,
-      "hs": null,
+      "hs": "UNH",
       "ts": "KR",
       "ps": null,
-      "tr": 3.7
+      "tr": 3.7,
+      "hr": 0.49
     },
     {
       "city": "Seoul",
       "year": 2014,
-      "h": null,
+      "h": 57,
       "t": 400,
       "p": null,
-      "hs": null,
+      "hs": "UNH",
       "ts": "KR",
       "ps": null,
-      "tr": 4
+      "tr": 4,
+      "hr": 0.57
     },
     {
       "city": "Seoul",
       "year": 2015,
-      "h": null,
+      "h": 67,
       "t": 376,
       "p": null,
-      "hs": null,
+      "hs": "UNH",
       "ts": "KR",
       "ps": null,
-      "tr": 3.8
+      "tr": 3.8,
+      "hr": 0.67
     },
     {
       "city": "Seoul",
@@ -2264,4 +2349,3 @@ const atlas = {
     }
   ]
 };
-

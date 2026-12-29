@@ -2,7 +2,7 @@
 "use strict";
 const el=id=>document.getElementById(id);
 const allNames=Object.keys(atlas.cities);
-const years=Array.from({length:26},(_,i)=>2000+i).filter(y=>atlas.rows.some(r=>r.year===y));
+const years=[...new Set(atlas.rows.map(r=>r.year))].sort((a,b)=>a-b);
 const colors=["#166a60","#bb5a2e","#6553a0"];
 const metricNames={both:"Homicide + road deaths",h:"Homicide",t:"Road deaths"};
 const opts=items=>items.map(v=>`<option value="${v}">${v}</option>`).join("");
@@ -10,7 +10,8 @@ const byCity=new Map(allNames.map(city=>[city,atlas.rows.filter(r=>r.city===city
 const selected=()=>[el("first").value,el("second").value,el("third").value].filter(Boolean);
 const report=(n,rate=false)=>n==null?"—":rate?n.toFixed(2):n.toLocaleString("en-US");
 const link=(key,label)=>key?`<a href="${atlas.sources[key].url}" title="${atlas.sources[key].title}">${label||atlas.sources[key].title}</a>`:"";
-const area=(r)=>atlas.cities[r.city].area;
+const area=(r)=>r.area||atlas.cities[r.city].area;
+const cityColor=name=>colors[["first","second","third"].findIndex(id=>el(id).value===name)];
 function measure(row,key,units){
  if(!row)return null;
  if(key==="both"){
@@ -21,6 +22,7 @@ function measure(row,key,units){
  if(row[key]==null)return null;
  if(units==="count")return row[key];
  if(key==="h"&&row.noHRate)return null;
+ if(key==="h"&&row.hr!=null)return row.hr;
  if(key==="t"&&row.tr!=null)return row.tr;
  return row.p>0?row[key]*100000/row.p:null;
 }
@@ -49,19 +51,37 @@ function graph(names,from,to,key,units){
  const axisYears=new Set(Array.from({length:Math.min(small?5:8,to-from+1)},(_,i)=>Math.round(from+i*(to-from)/Math.max(1,Math.min(small?5:8,to-from+1)-1))));
  for(const year of axisYears)content+=`<text class="chartlabel" text-anchor="middle" x="${x(year)}" y="${bottom+23}">${year}</text>`;
  series.forEach((rs,j)=>{
-   rs.forEach((r,i)=>{const prev=rs[i-1],v=measure(r,key,units);if(prev&&prev.year===r.year-1){content+=`<line x1="${x(prev.year)}" y1="${y(measure(prev,key,units))}" x2="${x(r.year)}" y2="${y(v)}" stroke="${colors[j]}" stroke-width="3" ${changedBasis(r,key)?'stroke-dasharray="4 5"':''}/>`}});
+   rs.forEach((r,i)=>{const prev=rs[i-1],v=measure(r,key,units);if(prev&&prev.year===r.year-1){content+=`<line x1="${x(prev.year)}" y1="${y(measure(prev,key,units))}" x2="${x(r.year)}" y2="${y(v)}" stroke="${cityColor(names[j])}" stroke-width="3" ${changedBasis(r,key)?'stroke-dasharray="4 5"':''}/>`}});
  });
- series.forEach((rs,j)=>rs.forEach(r=>{const v=measure(r,key,units),caption=`${r.city}, ${r.year}: ${report(v,isRate)}${isRate?" per 100,000":""}`;content+=`<circle class="point" cx="${x(r.year)}" cy="${y(v)}" r="4.5" fill="${colors[j]}" stroke="white" stroke-width="1.4"><title>${caption}</title></circle>`}));
+ series.forEach((rs,j)=>rs.forEach(r=>{const v=measure(r,key,units),caption=`${r.city}, ${r.year}: ${report(v,isRate)}${isRate?" per 100,000":""}`;content+=`<circle class="point" cx="${x(r.year)}" cy="${y(v)}" r="4.5" fill="${cityColor(names[j])}" stroke="white" stroke-width="1.4"><title>${caption}</title></circle>`}));
  if(!values.length)content+=`<text class="chartlabel" text-anchor="middle" x="${(left+right)/2}" y="${height/2}">No eligible observations in this window</text>`;
  svg.innerHTML=content;
- el("legend").innerHTML=names.map((n,j)=>`<span><i class="sq" style="background:${colors[j]}"></i>${n}${series[j].length?"":" · no values"}</span>`).join("");
+ el("legend").innerHTML=names.map((n,j)=>`<span><i class="sq" style="background:${cityColor(names[j])}"></i>${n}${series[j].length?"":" · no values"}</span>`).join("");
  let common=series[0].map(r=>r.year).filter(yr=>series.every(rs=>rs.some(r=>r.year===yr))).at(-1);
  const shared=names.length>1&&common?`Latest shared year, ${common}. `+series.map((rs,j)=>`${names[j]} ${report(measure(rs.find(r=>r.year===common),key,units),isRate)}`).join(" · ")+". ":"";
  el("trendNote").textContent=shared+"Gaps mark missing years. Dotted segments mark a change in reporting source or coverage."+(!values.length?" Try counts, a single cause or a wider year range.":"");
 }
+function heatmap(group,from,to,key,units){
+ const columns=Array.from({length:to-from+1},(_,i)=>from+i);
+ const values=group.map(city=>columns.map(year=>measure(byCity.get(city).find(r=>r.year===year),key,units)));
+ const max=Math.max(0,...values.flat().filter(v=>v!=null));
+ el("heatHead").innerHTML='<tr><th scope="col">City</th>'+columns.map(year=>'<th scope="col">'+year+'</th>').join("")+'</tr>';
+ el("heatNote").textContent=metricNames[key]+" · "+(units==="rate"?"per 100,000 residents":"reported count")+". Darker cells indicate higher values on one scale across the displayed cities and years. A dash marks missing data.";
+ el("heatBody").innerHTML=group.map((city,i)=>{
+   const cells=values[i].map((v,j)=>{
+     if(v==null)return '<td class="unavailable" aria-label="No observation">—</td>';
+     const level=max?Math.sqrt(v/max):0;
+     const rgb=[237-211*level,245-147*level,223-141*level].map(Math.round);
+     const color=level>.67?"#fff":"#10251d";
+     return '<td style="background:rgb('+rgb.join(",")+');color:'+color+'" title="'+city+', '+columns[j]+'">'+report(v,units==="rate")+'</td>';
+   });
+   return '<tr><th scope="row">'+city+'</th>'+cells.join("")+'</tr>';
+ }).join("");
+}
 function snapshot(names,from,to,key,units){
  const cohort=el("cohort").value,mode=el("cut").value;
  const group=allNames.filter(c=>cohort==="All cities"||atlas.cities[c].group===cohort);
+ heatmap(group,from,to,key,units);
  const shared=Array.from({length:to-from+1},(_,i)=>to-i).find(yr=>group.every(c=>pointsFor(c,yr,yr,key,units).length));
  const target=mode==="common"?shared:to;
  const get=c=>mode==="latest"?pointsFor(c,from,to,key,units).at(-1):target==null?null:pointsFor(c,target,target,key,units)[0];
@@ -93,7 +113,7 @@ const groupOptions=["United States","World top ten","Original peers"].map(g=>`<o
 for(const id of ["first","second","third"])el(id).innerHTML=(id==="first"?"":'<option value="">None</option>')+groupOptions;
 for(const id of ["from","through"])el(id).innerHTML=opts(years);
 const presets={home:["New York City","New Haven","","United States","both","rate"],us:["New York City","Los Angeles","Chicago","United States","both","rate"],world:["Jakarta","Dhaka","Tokyo","World top ten","t","count"],peers:["New York City","London","Toronto","Original peers","both","rate"]};
-function preset(name){const p=presets[name];["first","second","third","cohort","measure","units"].forEach((id,i)=>el(id).value=p[i]);el("from").value=2021;el("through").value=2025;el("cut").value="latest";document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===name)));render()}
+function preset(name){const p=presets[name];["first","second","third","cohort","measure","units"].forEach((id,i)=>el(id).value=p[i]);el("from").value=2021;el("through").value=years.at(-1);el("cut").value="latest";document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===name)));render()}
 document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>preset(b.dataset.preset));
 document.querySelectorAll("select").forEach(s=>s.onchange=()=>{if(s.id==="from"&&+el("from").value>+el("through").value)el("through").value=s.value;if(s.id==="through"&&+el("through").value<+el("from").value)el("from").value=s.value;document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed","false"));render()});
 el("coverage").innerHTML=allNames.map(c=>{const g=atlas.cities[c];return `<tr><td>${c}</td><td>${g.group}</td><td>${g.rank??"—"}</td><td>${report(g.pop)}</td><td>${g.area}</td><td>${rangeLabel(c,"h")}</td><td>${rangeLabel(c,"t")}</td></tr>`}).join("");

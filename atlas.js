@@ -29,7 +29,7 @@ function measure(row,key,units){
 function changedBasis(row,metric){
  if(row.year===2025&&atlas.cities[row.city].rank&&atlas.cities[row.city].group==="United States"&&row.city!=="New York City"&&metric!=="h")return true;
  if(row.city==="Dhaka"&&row.year===2024)return true;
- return row.city==="New Haven"&&row.year===2025&&metric!=="t";
+ return row.city==="New Haven"&&row.year===2025;
 }
 function pointsFor(city,from,to,key,units){
  return byCity.get(city).filter(r=>r.year>=from&&r.year<=to&&measure(r,key,units)!=null);
@@ -117,6 +117,9 @@ function preset(name){const p=presets[name];["first","second","third","cohort","
 document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>preset(b.dataset.preset));
 document.querySelectorAll("select").forEach(s=>s.onchange=()=>{if(s.id==="from"&&+el("from").value>+el("through").value)el("through").value=s.value;if(s.id==="through"&&+el("through").value<+el("from").value)el("from").value=s.value;document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed","false"));render()});
 el("coverage").innerHTML=allNames.map(c=>{const g=atlas.cities[c];return `<tr><td>${c}</td><td>${g.group}</td><td>${g.rank??"—"}</td><td>${report(g.pop)}</td><td>${g.area}</td><td>${rangeLabel(c,"h")}</td><td>${rangeLabel(c,"t")}</td></tr>`}).join("");
+el("reviewRows").innerHTML=atlas.localReview.map(([city,result,finding,refs])=>
+ `<tr><th scope="row">${city}</th><td>${result}</td><td>${finding}</td><td>${refs.map(ref=>link(ref)).join("<br>")}</td></tr>`
+).join("");
 el("poplinks").innerHTML=link("US","U.S. Census, 2025 estimates")+" · "+link("UN","United Nations, 2025 ranking");
 el("csv").onclick=()=>{
  const fields=["city","reporting_area","year","homicide","road_deaths","population","homicide_per_100k","road_per_100k","combined_per_100k","homicide_source","road_source","population_source","coverage_note"];

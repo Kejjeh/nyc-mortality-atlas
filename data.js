@@ -1,6 +1,6 @@
 // Source keys identify the records used for each measurement and denominator.
 const atlas = {
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-29",
   "cities": {
     "New York City": {
       "group": "United States",
@@ -80,8 +80,9 @@ const atlas = {
       "group": "United States",
       "pop": 138774,
       "area": "New Haven city, Connecticut",
-      "note": "State murder counts through 2024 and the police briefing for 2025 use different releases. The state lists 14 in 2024. The 2025 police briefing used 15 as its prior-year comparison. The mayor described the 2025 road toll as about half of 21, so the exact count is left open.",
+      "note": "Connecticut OPM lists 14 murders in 2024. The 2025 police briefing used 15 as its prior-year comparison. Road deaths through 2024 use FARS tabulations. The 2025 CTDOT/UConn person records show 12 deaths in 11 crashes as of December 29, 2026. Crash reports can be revised.",
       "refs": [
+        "NHCT25",
         "NHNOTE"
       ]
     },
@@ -90,14 +91,23 @@ const atlas = {
       "rank": 1,
       "pop": 41914000,
       "area": "Metro Jaya police jurisdiction",
-      "note": "Police jurisdiction includes parts of surrounding municipalities. Counts use the police year-end briefings; a matching annual population was not verified."
+      "note": "Police jurisdiction includes parts of surrounding municipalities. Counts use the police year-end briefings; a matching annual population was not verified. The SDG documentation distinguishes homicide victims from the proxy based on police cases. A Metro Jaya release illustrates the difference with 17 victims across 15 cases from January 1 through March 25, 2026. This covers part of a year.",
+      "refs": [
+        "JKLOC",
+        "JKS",
+        "JKP"
+      ]
     },
     "Dhaka": {
       "group": "World top ten",
       "rank": 2,
       "pop": 36585000,
       "area": "Dhaka city / metropolitan police area",
-      "note": "Police data through 2023. The Road Safety Foundation’s city monitoring series begins here in 2024 with different coverage. A matching population was not verified."
+      "note": "Police data through 2023. The Road Safety Foundation’s city monitoring series begins here in 2024 with different coverage. A matching population was not verified. DMP publishes monthly crime returns. The historical study’s annual series counts murder incidents. Neither establishes an annual total of people killed.",
+      "refs": [
+        "DHP",
+        "DHR"
+      ]
     },
     "Tokyo": {
       "group": "World top ten",
@@ -118,14 +128,23 @@ const atlas = {
       "rank": 5,
       "pop": 29559000,
       "area": "Shanghai municipality",
-      "note": ""
+      "note": "The 2025 municipal yearbook lists 46 registered homicide cases for 2024. A forensic study identified 2,696 homicides in 2000–09, but excluded branch-office records. Neither figure establishes a complete annual victim count.",
+      "refs": [
+        "SHC",
+        "SHF"
+      ]
     },
     "Guangzhou": {
       "group": "World top ten",
       "rank": 6,
       "pop": 27563000,
       "area": "Guangzhou municipality",
-      "note": "Yearbook city traffic series. Coverage can differ from the municipal transport report’s urban-road series."
+      "note": "Yearbook city traffic series. Coverage can differ from the municipal transport report’s urban-road series. The public-security yearbook gives criminal case totals and a separate road-death count. Municipal health tables group injuries and poisoning together. The Tianhe injury study covers one district’s registered residents.",
+      "refs": [
+        "GZC",
+        "GZH",
+        "GZT"
+      ]
     },
     "Cairo": {
       "group": "World top ten",
@@ -139,7 +158,7 @@ const atlas = {
       "rank": 8,
       "pop": 24735000,
       "area": "City of Manila",
-      "note": "Road counts cover the City of Manila. Rates use the 2020 and 2024 censuses in those years."
+      "note": "City of Manila proper. The Department of Health publishes registered assault deaths (ICD-10 X85–Y09) and crude rates in annual table 29. Road deaths come from MMDA, with road rates calculated for census years. The published assault rate and the road rate can use different population vintages. The regional NCR series is documented below."
     },
     "Kolkata": {
       "group": "World top ten",
@@ -466,6 +485,98 @@ const atlas = {
     "IH24": {
       "title": "NCRB · Crime in India 2024, table 2B.3, total murder victims (column 46)",
       "url": "https://data.opencity.in/dataset/7d883875-921a-4820-b298-713c6219bd90/resource/46f760f4-dcf4-4f95-85c9-2225e2f7bbe8/download/vol1-crimeinindia2024.pdf#page=291"
+    },
+    "NHCT25": {
+      "title": "UConn and CTDOT · New Haven 2025, fatally injured persons and crash IDs",
+      "url": "https://gis.cti.uconn.edu/arcgis/rest/services/Crash_Dashboards/Fatality/FeatureServer/1/query?where=UPPER(CrashTownName)%3D'NEW%20HAVEN'%20AND%20CrashDateYear%3D2025%20AND%20InjuryStatus%3D'Fatal%20Injury%20(K)'&outFields=CrashID,CrashPersonID,InjuryStatus&returnGeometry=false&f=pjson"
+    },
+    "CTMETA": {
+      "title": "CTDOT · person-level crash data and reporting lag",
+      "url": "https://catalog.data.gov/dataset/person-fatal"
+    },
+    "PHS2015": {
+      "title": "Philippine Health Statistics 2015 · table 29, City of Manila, assault, PDF p. 197",
+      "url": "https://drive.google.com/file/d/10W5YQwkrq5hdVvs3X0Y9B9DqV5GgrW1V/view"
+    },
+    "PHS2016": {
+      "title": "Philippine Health Statistics 2016 · table 29, City of Manila, assault, PDF p. 195",
+      "url": "https://drive.google.com/file/d/10f5fSQt8L0Ns6cLxqbjoyAzriIRrprPQ/view"
+    },
+    "PHS2017": {
+      "title": "Philippine Health Statistics 2017 · table 29, City of Manila, assault, PDF p. 196",
+      "url": "https://drive.google.com/file/d/1vC2VtJ3YHr0m7UBVxv5nLHsGl3cNwFda/view"
+    },
+    "PHS2018": {
+      "title": "Philippine Health Statistics 2018 · table 29, City of Manila, assault, PDF p. 196",
+      "url": "https://drive.google.com/file/d/1QY6lKF_q95eR--k_126RLKltEfsq4Cqz/view"
+    },
+    "PHS2019": {
+      "title": "Philippine Health Statistics 2019 · table 29, City of Manila, assault, PDF p. 199",
+      "url": "https://drive.google.com/file/d/1F1vf65qRYjt74DTY4U9jcC-2osVfah_X/view"
+    },
+    "PHS2020": {
+      "title": "Philippine Health Statistics 2020 · table 29, City of Manila, assault",
+      "url": "https://drive.google.com/file/d/1U6zHmNukmD0ycX-7uGX_qnNHvFwNep0p/view"
+    },
+    "PHS2021": {
+      "title": "Philippine Health Statistics 2021 · table 29, City of Manila, assault, PDF p. 150",
+      "url": "https://drive.google.com/file/d/1fCJHsjYOZv8Y0TuMtufk7gZnJ3ln5Wtl/view"
+    },
+    "PHS2022": {
+      "title": "Philippine Health Statistics 2022 · table 29, City of Manila, assault, PDF p. 131",
+      "url": "https://drive.google.com/file/d/1QR8cWq0Q16zDpFOXSQQGBVY4n1kekGIJ/view"
+    },
+    "NCR23": {
+      "title": "PSA · 2023 registered deaths by region and cause",
+      "url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__1A__VS__DE/0481A1ADEB2.px/"
+    },
+    "NCR24": {
+      "title": "PSA · 2024 registered deaths by region and cause",
+      "url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__1A__VS__DE/0131A1BDEE7.px/"
+    },
+    "NCRPOL": {
+      "title": "PSA / PNP · regional intentional murder victim rates",
+      "url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__3I__G16/0013I3C1611.px/"
+    },
+    "JKLOC": {
+      "title": "BPS Jakarta · 2025 crime statistics, released September 2026",
+      "url": "https://jakarta.bps.go.id/id/publication/2026/09/29/c2a7d783002e5ed1f1c03708/statistik-kriminalitas-provinsi-dki-jakarta-2025.html"
+    },
+    "JKS": {
+      "title": "Jakarta SDG metadata · victim rate and case-count proxy",
+      "url": "https://sdgs.jakarta.go.id/file/file/Metadata-Pilar-Hukum-Edisi-II_compressed.pdf#page=13"
+    },
+    "JKP": {
+      "title": "Pusiknas · Metro Jaya cases and victims, January–March 2026",
+      "url": "https://pusiknas.polri.go.id/detail_artikel/pembunuhan_cucu_mpok_nori_dan_potret_kasus_di_metro_jaya"
+    },
+    "DHP": {
+      "title": "Dhaka Metropolitan Police · 2025 monthly crime returns",
+      "url": "https://dmp.gov.bd/crime_data_year/crime-data-2025/"
+    },
+    "DHR": {
+      "title": "Bangladesh National Defence College · Dhaka homicide incidence study, figure 11",
+      "url": "https://ndc.gov.bd/publications/6822d822-dc68-48ce-be06-d116dcf6908e.pdf#page=176"
+    },
+    "SHC": {
+      "title": "Shanghai Statistics Bureau · yearbook table 23.3",
+      "url": "https://tjj.sh.gov.cn/tjnj/2025tjnjen/E2303.htm"
+    },
+    "SHF": {
+      "title": "Shanghai Public Security Bureau forensic records · study coverage",
+      "url": "https://doi.org/10.1371/journal.pone.0131309"
+    },
+    "GZC": {
+      "title": "Guangzhou Statistics Bureau · public security table 18-28",
+      "url": "https://tjj.gz.gov.cn/datav/admin/home/www_nj/2025/pdfs/18-28%20%20%E7%A4%BE%E4%BC%9A%E6%B2%BB%E5%AE%89%E4%B8%BB%E8%A6%81%E6%8C%87%E6%A0%87%20%282023-2024%E5%B9%B4%29.pdf"
+    },
+    "GZH": {
+      "title": "Guangzhou Health Commission · resident causes of death",
+      "url": "https://wjw.gz.gov.cn/attachment/8/8036/8036339/10857495.pdf#page=154"
+    },
+    "GZT": {
+      "title": "Tianhe district · 2014–23 registered-resident injury mortality study",
+      "url": "https://academic.hep.com.cn/im/CN/Y2024/V13/I4/25"
     }
   },
   "rows": [
@@ -1203,33 +1314,91 @@ const atlas = {
     },
     {
       "city": "Manila",
+      "year": 2015,
+      "p": null,
+      "t": null,
+      "ps": null,
+      "ts": null,
+      "h": 199,
+      "hr": 11.2,
+      "hs": "PHS2015"
+    },
+    {
+      "city": "Manila",
+      "year": 2016,
+      "p": null,
+      "t": null,
+      "ps": null,
+      "ts": null,
+      "h": 507,
+      "hr": 30.1,
+      "hs": "PHS2016"
+    },
+    {
+      "city": "Manila",
+      "year": 2017,
+      "p": null,
+      "t": null,
+      "ps": null,
+      "ts": null,
+      "h": 472,
+      "hr": 26.4,
+      "hs": "PHS2017"
+    },
+    {
+      "city": "Manila",
+      "year": 2018,
+      "p": null,
+      "t": null,
+      "ps": null,
+      "ts": null,
+      "h": 301,
+      "hr": 16.2,
+      "hs": "PHS2018"
+    },
+    {
+      "city": "Manila",
+      "year": 2019,
+      "p": null,
+      "t": null,
+      "ps": null,
+      "ts": null,
+      "h": 229,
+      "hr": 12.2,
+      "hs": "PHS2019"
+    },
+    {
+      "city": "Manila",
       "year": 2020,
-      "h": null,
+      "h": 140,
       "t": 45,
       "p": 1846513,
-      "hs": null,
+      "hs": "PHS2020",
       "ts": "MA",
-      "ps": "MP"
+      "ps": "MP",
+      "hr": 7.4
     },
     {
       "city": "Manila",
       "year": 2021,
-      "h": null,
+      "h": 133,
       "t": 42,
       "p": null,
-      "hs": null,
+      "hs": "PHS2021",
       "ts": "MA",
-      "ps": null
+      "ps": null,
+      "hr": 6.89
     },
     {
       "city": "Manila",
       "year": 2022,
-      "h": null,
+      "h": 69,
       "t": 67,
       "p": null,
-      "hs": null,
+      "hs": "PHS2022",
       "ts": "MA",
-      "ps": null
+      "ps": null,
+      "hr": 3.5
     },
     {
       "city": "Manila",
@@ -1455,10 +1624,10 @@ const atlas = {
       "city": "New Haven",
       "year": 2025,
       "p": 138774,
-      "t": null,
+      "t": 12,
       "h": 16,
       "hs": "NH25",
-      "ts": null,
+      "ts": "NHCT25",
       "ps": "NHQ"
     },
     {
@@ -2347,5 +2516,67 @@ const atlas = {
       "ts": "TOR",
       "ps": "TCP"
     }
+  ],
+  "localReview": [
+    [
+      "New Haven",
+      "12 road deaths in 2025",
+      "The Connecticut crash repository lists 12 unique fatally injured people in 11 crashes within the city. One crash killed two people. The records reflect reports received by December 29, 2026.",
+      [
+        "NHCT25",
+        "CTMETA",
+        "NHNOTE"
+      ]
+    ],
+    [
+      "Manila",
+      "8 years of city assault deaths",
+      "The city series runs from 2015 through 2022. For the larger National Capital Region, PSA registered 324 assault deaths in 2023 and 332 in 2024 by usual residence, all ages and both sexes. The separate police indicator for murder victims was 2.90 per 100,000 in the NCR in 2024. These regional figures sit outside the city charts.",
+      [
+        "PHS2015",
+        "PHS2022",
+        "NCR23",
+        "NCR24",
+        "NCRPOL"
+      ]
+    ],
+    [
+      "Jakarta",
+      "Annual victim count unverified",
+      "The SDG documentation distinguishes homicide victims from the proxy based on police cases. A Metro Jaya release illustrates the difference with 17 victims across 15 cases from January 1 through March 25, 2026. This covers part of a year.",
+      [
+        "JKLOC",
+        "JKS",
+        "JKP"
+      ]
+    ],
+    [
+      "Dhaka",
+      "Annual victim count unverified",
+      "DMP publishes monthly crime returns. The historical study’s annual series counts murder incidents. Neither establishes an annual total of people killed.",
+      [
+        "DHP",
+        "DHR"
+      ]
+    ],
+    [
+      "Shanghai",
+      "Annual victim count unverified",
+      "The 2025 municipal yearbook lists 46 registered homicide cases for 2024. A forensic study identified 2,696 homicides in 2000–09, but excluded branch-office records. Neither figure establishes a complete annual victim count.",
+      [
+        "SHC",
+        "SHF"
+      ]
+    ],
+    [
+      "Guangzhou",
+      "Annual victim count unverified",
+      "The public-security yearbook gives criminal case totals and a separate road-death count. Municipal health tables group injuries and poisoning together. The Tianhe injury study covers one district’s registered residents.",
+      [
+        "GZC",
+        "GZH",
+        "GZT"
+      ]
+    ]
   ]
 };

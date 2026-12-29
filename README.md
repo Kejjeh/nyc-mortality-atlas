@@ -2,13 +2,15 @@
 
 [Open the city trend explorer](https://kejjeh.github.io/nyc-mortality-atlas/) · [Open the original 2021 benchmark](https://kejjeh.github.io/nyc-mortality-atlas/baseline.html)
 
-Compare annual homicide and road deaths for the ten most populous U.S. incorporated places, ten most populous UN urban areas, New Haven, London and Toronto. Selection uses July 2025 population rankings from the U.S. Census Bureau (Vintage 2025, table 5) and UN World Urbanization Prospects 2025 (table A4). Source review date: December 28, 2026. The latest full calendar year is 2025. Coverage varies by city and cause.
+Compare annual homicide and road deaths for the ten most populous U.S. incorporated places, ten most populous UN urban areas, New Haven, London and Toronto. Selection uses July 2025 population rankings from the U.S. Census Bureau (Vintage 2025, table 5) and UN World Urbanization Prospects 2025 (table A4). Source review date: December 29, 2026. The latest full calendar year is 2025. Coverage varies by city and cause.
 
 ## Explore
 
 Choose up to three cities, a date range, counts or crude rates, and either cause or their sum. The trend chart preserves missing years. The snapshot can compare each city's latest reading, the end year, or the latest year shared by every member of a cohort. The city-by-year heatmap displays the entire cohort on one color scale. The cause composition uses same-year counts. The annual table and CSV contain the inputs and links.
 
-Most large U.S. city series begin in 2018. Homicides come from year-end police returns, with source-specific revisions. San Diego uses the local murder category for 2024–25 to exclude traffic-related offenses. Road deaths through 2024 generally use each year's NHTSA large-city table. State and local releases extend coverage through 2025, with series breaks identified on charts. NYC retains its 2004–25 local NYPD and DOT series. New Haven uses Connecticut OPM murder counts through 2024, a police briefing for 2025, and a secondary FARS city tabulation for 2020–24. Its mayor described the 2025 crash toll approximately.
+Most large U.S. city series begin in 2018. Homicides come from year-end police returns, with source-specific revisions. San Diego uses the local murder category for 2024–25 to exclude traffic-related offenses. Road deaths through 2024 generally use each year's NHTSA large-city table. State and local releases extend coverage through 2025, with series breaks identified on charts. NYC retains its 2004–25 local NYPD and DOT series. New Haven uses Connecticut OPM murder counts through 2024, a police briefing for 2025, and a secondary FARS city tabulation for 2020–24. For 2025, the CTDOT/UConn Person Fatal layer returns 12 distinct `CrashPersonID` values in 11 distinct `CrashID` values after filtering for New Haven, crash year 2025 and `Fatal Injury (K)`. This supersedes the mayor’s approximate comparison. The police reporting system can revise records.
+
+The December 29 local-source review adds the City of Manila’s registered assault deaths and published rates for 2015–22. Each annual row links to table 29 of the corresponding Philippine Health Statistics volume. Metro Manila (NCR) death-registration counts for 2023–24 cover a larger area and appear in the source notes only. Jakarta, Dhaka, Shanghai and Guangzhou retain missing citywide homicide totals. The [local source checks](https://kejjeh.github.io/nyc-mortality-atlas/#local-review) document the most relevant local records and their units or coverage.
 
 ## Data and comparability
 

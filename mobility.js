@@ -68,20 +68,33 @@ function configurePeers(cycling){
  $('railMethods').hidden=cycling;
  $('bikeMethods').hidden=!cycling;
  $('peerHeading').textContent=cycling?'Compare cycling deaths across cities':'Compare heavy-rail systems';
- options($('peerYear'),cycling?[['2024','2024'],['2023','2023']]:[['pool','2023–2025 pooled'],...railYears.slice().reverse().map(y=>[y,y])]);
- options($('peerUnits'),[['rate',cycling?'Per 100,000 residents':'Per billion boardings'],['count','Fatalities']]);
+ options($('peerYear'),cycling?[['pool','2023–2024 pooled'],['2024','2024'],['2023','2023']]:[['pool','2023–2025 pooled'],...railYears.slice().reverse().map(y=>[y,y])]);
+ const units=[['rate',cycling?'Per 100,000 residents':'Per billion boardings'],['count','Fatalities']];
+ if(cycling)units.unshift(['trips','Per 100 million modeled bike trips']);
+ options($('peerUnits'),units);
  renderPeers();
 }
 function renderPeers(){
- const cycling=location.hash==='#cycling',year=$('peerYear').value,rate=$('peerUnits').value==='rate';
- const label=cycling?'Per 100,000 residents':'Per billion boardings';
- const results=Object.entries(cycling?cyclePeers:railPeers).map(([name,annual])=>{
-   const [deaths,denom]=year==='pool'?annual.reduce(([h,d],[v,w])=>[h+v,d+w],[0,0]):annual[Number(year)-2023];
-   return {name,deaths,denom,rate:deaths*(cycling?1e5:1e9)/denom};
- }).sort((a,b)=>(rate?a.rate-b.rate:a.deaths-b.deaths)||a.name.localeCompare(b.name));
- $('peerDenom').textContent=cycling?'Resident population':'Unlinked boardings';
+ const cycling=location.hash==='#cycling',year=$('peerYear').value;
+ const trips=$('peerUnits').value==='trips',rate=$('peerUnits').value!=='count';
+ const label=trips?'Deaths / 100M modeled trips':cycling?'Per 100,000 residents':'Per billion boardings';
+ $('tripEvidence').hidden=!trips;
+ const results=[];
+ for(const [name,annual] of Object.entries(cycling?cyclePeers:railPeers)){
+   if(trips&&!bicycleCommuters[name])continue;
+   let deaths=0,denom=0;
+   annual.forEach(([count,exposure],i)=>{
+     if(year!=='pool'&&Number(year)!==2023+i)return;
+     deaths+=count;
+     denom+=trips?bicycleCommuters[name][i][0]*2*5*(i===0?365:366):exposure;
+   });
+   results.push({name,deaths,denom,rate:deaths*(trips?1e8:cycling?1e5:1e9)/denom});
+ }
+ results.sort((a,b)=>(rate?a.rate-b.rate:a.deaths-b.deaths)||a.name.localeCompare(b.name));
+ $('peerDenom').textContent=trips?'Modeled trips (millions)':cycling?(year==='pool'?'Resident person-years':'Resident population'):'Unlinked boardings';
  $('peerRate').textContent=label;
- $('peerTable').innerHTML=results.map(r=>'<tr><th scope="row">'+r.name+'</th><td>'+r.deaths+'</td><td>'+r.denom.toLocaleString('en-US')+'</td><td>'+r.rate.toFixed(2)+'</td></tr>').join('');
+ $('peerTable').innerHTML=results.map(r=>'<tr><th scope="row">'+r.name+'</th><td>'+r.deaths+'</td><td>'+(trips?(r.denom/1e6).toFixed(1):r.denom.toLocaleString('en-US'))+'</td><td>'+r.rate.toFixed(2)+'</td></tr>').join('');
+ if(trips)$('commuterRows').innerHTML=Object.entries(bicycleCommuters).map(([city,years])=>'<tr><th scope="row">'+city+'</th>'+years.map(([n,moe])=>'<td>'+n.toLocaleString('en-US')+' ± '+moe.toLocaleString('en-US')+'</td>').join('')+'</tr>').join('');
  bars('peerChart',results.map(r=>[r.name,rate?r.rate:r.deaths]),rate);
 }
 const headers=['Year','Pedal bike','E-bike','Both bikes','Murders in transit','Train strikes (fatal)','Murders per billion entries','Entries'];

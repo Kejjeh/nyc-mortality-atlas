@@ -6,6 +6,8 @@
 
 ## December 30, 2026
 
+- Added estimated bike trips and motor-vehicle crash fatalities per 100 million trips for NYC, Chicago, Boston, DC, Los Angeles and Atlanta. The six-city model uses each city’s ACS values for 2023 and 2024, shows sampling error and compares the NYC estimate with the city’s published series.
+
 - Added matched heavy-rail homicide counts and boarding rates for six systems, NHTSA cycling rates for 13 cities, NYC cycling trip rates, and a subway exposure model based on 2025 NYC Transit service totals. Full paid-area time remains unverified.
 
 - Integrated the earlier NYC mobility HTML into the site. The subway and cycling views share annual records and a CSV download.

@@ -28,4 +28,14 @@ const cyclePeers = {
 };
 // NYC DOT Bike Network and Ridership, annual trips in millions starting 2010.
 const cycleTripMillions = [91.3,98.6,116.8,138.7,153.3,164.3,167.9,178.9,186.2,193.5,null,200.8,222.7,226.3];
+// Census ACS 1-year B08301, bicycle (E018, M018). Each pair is the city
+// estimate and 90% margin of error for resident workers age 16+, 2023 then 2024.
+const bicycleCommuters = {
+  'New York City': [[62440,5373],[70035,5880]],
+  'Chicago': [[22175,3721],[25352,3664]],
+  'Boston': [[9576,1681],[10655,1851]],
+  'Washington, DC': [[13276,2244],[15633,2125]],
+  'Los Angeles': [[14385,2599],[11908,1948]],
+  'Atlanta': [[1847,618],[2738,771]]
+};
 const nyRailService = {passengerMiles:8111715207,trainMiles:39245139,trainHours:2453464,boardings:2315209369};

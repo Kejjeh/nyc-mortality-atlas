@@ -59,3 +59,6 @@ body { background:var(--paper); color:var(--ink); }
   .leagueRow { grid-template-columns:16px minmax(77px,100px) 1fr 42px; gap:5px; }
   .row { grid-template-columns:minmax(77px,95px) 1fr 72px; gap:6px; }
 }
+
+#surveyCheck table { width: 100%; min-width: 0; }
+#surveyCheck th, #surveyCheck td, #surveyCheck caption { white-space: normal; overflow-wrap: anywhere; text-align: left; vertical-align: top; }

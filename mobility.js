@@ -124,7 +124,7 @@ $('series').onchange=()=>{updateAnnualUnits();plot()};
 $('peerYear').onchange=$('peerUnits').onchange=renderPeers;
 function showTopic(){
  const cycling=location.hash==='#cycling';
- document.title=(cycling?'Cycling on city streets':'If the subway were a city')+' | NYC Mortality Atlas';
+ document.title=(cycling?'Cycling on city streets':'How safe is the NYC subway?')+' | NYC Mortality Atlas';
  $('subway').hidden=cycling;
  $('cycling').hidden=!cycling;
  $('annualHeading').textContent=cycling?'Bicycle deaths by year':'Subway deaths by year';

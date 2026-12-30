@@ -20,3 +20,6 @@
 
 ## 2026-12-30 — Local travel survey checks
 Published Chicago Phase One diary calculation, NYC calibration, four peer coverage notes, conditional rate interval and reversal threshold. City snapshots open to a common calendar year with greatest coverage. Cycling defaults to pooled resident burden and subway comparisons to reported entry/boarding rates. Project naming remains on the backlog.
+
+## 2026-12-30 — Subway sensitivity and matched NYC travel diaries
+Rechecked all 18 rail agency-years against federal records, compared five peers with Holm-adjusted tests, checked clustered fatalities, and showed the range of hypothetical city ranks. Added matched NYC diary weekdays, Census denominator reconciliation and seasonal checks at 11 counters.

@@ -23,3 +23,6 @@ Published Chicago Phase One diary calculation, NYC calibration, four peer covera
 
 ## 2026-12-30 — Subway sensitivity and matched NYC travel diaries
 Rechecked all 18 rail agency-years against federal records, compared five peers with Holm-adjusted tests, checked clustered fatalities, and showed the range of hypothetical city ranks. Added matched NYC diary weekdays, Census denominator reconciliation and seasonal checks at 11 counters.
+
+## 2026-12-30 — Independent subway timing and cycling survey variance
+Checked NYC DOT diary timing boundaries, published wait-inclusive commute assumptions and historical regional survey. Added household-clustered daily trip and commuter-factor intervals and propagated exposure and death-count uncertainty in a two-city scenario.

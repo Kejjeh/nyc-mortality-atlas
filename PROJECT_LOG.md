@@ -1,0 +1,15 @@
+# Project log
+
+## Open decisions
+
+- [ ] Revisit the names of the mortality, climate, hospital and real estate projects together. Choose a distinct name for each that tells readers which question it answers. Keep the current names until that review.
+
+## December 30, 2026
+
+- Integrated the earlier NYC mobility HTML into the site. The subway and cycling views share annual records and a CSV download.
+- Made the 2024 comparison among the ten largest U.S. cities the homepage benchmark. The 2025 view shows its eligible denominator. Readers can change both year and cause.
+- Documented weekday versus calendar-day ridership, annual entries, alternate homicide definitions and assumed exposure time alongside the hypothetical subway comparison. Added the verified 2025 DOT e-bike count.
+
+## December 29, 2026
+
+- The city data snapshot covers 23 places, with local-source notes and an exact 2025 New Haven road-death count of 12 people in 11 crashes. The 2021 benchmark remains accessible.

@@ -5,7 +5,7 @@
 <title>City mortality trends · NYC Mortality Atlas</title>
 <meta name="description" content="Compare city homicide and road deaths over time across the largest US and world cities, New Haven, London and Toronto. Explore annual counts, rates and original sources.">
 <link rel="stylesheet" href="atlas.css?v=20261229">
-<script defer src="data.js?v=20261229"></script><script defer src="atlas.js?v=20261229"></script>
+<script defer src="data.js?v=20261229"></script><script defer src="atlas.js?v=survey2"></script>
 <link rel="stylesheet" href="site.css?v=3"></head>
 <body>
 <header class="sitehead"><div class="wrap mast"><a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">↗</span>NYC Mortality Atlas</a><nav aria-label="Primary"><a href="index.html">Overview</a><a href="compare.html" aria-current="page">City comparisons</a><a href="nyc-mobility.html#subway">Subway</a><a href="nyc-mobility.html#cycling">Cycling</a><a href="compare.html#records">Sources</a></nav></div></header>
@@ -17,7 +17,7 @@
 <div class="toolbar"><label>Measure<select id="measure"><option value="both">Homicide + road deaths</option><option value="h">Homicide</option><option value="t">Road deaths</option></select></label><label>Units<select id="units"><option value="rate">Per 100,000 residents</option><option value="count">Reported count</option></select></label><label>From<select id="from"></select></label><label>Through<select id="through"></select></label></div>
 <figure><figcaption id="lineTitle"></figcaption><svg id="trend" role="img" viewBox="0 0 840 280"></svg><div id="legend" class="legend"></div></figure><p class="note" id="trendNote"></p>
 </section>
-<section class="panel" id="snapshot"><div class="titleline"><h2>City snapshot</h2></div><div class="toolbar"><label>City group<select id="cohort"><option>United States</option><option>World top ten</option><option>Original peers</option><option>All cities</option></select></label><label>Observation year<select id="cut"><option value="latest">Latest available per city</option><option value="common">Latest year shared by all</option><option value="end">End of selected period</option></select></label></div>
+<section class="panel" id="snapshot"><div class="titleline"><h2>City snapshot</h2></div><div class="toolbar"><label>City group<select id="cohort"><option>United States</option><option>World top ten</option><option>Original peers</option><option>All cities</option></select></label><label>Observation year<select id="cut"><option value="best">Best-covered single year</option><option value="latest">Latest available per city</option><option value="common">Latest year shared by all</option><option value="end">End of selected period</option></select></label></div>
 <p id="rankInfo" class="note"></p><div class="rankLayout"><div id="ranking"></div><aside><h3>Deaths by cause</h3><p id="mixNote" class="note"></p><div class="legend"><span><i class="sq homicide"></i>Homicide</span><span><i class="sq road"></i>Road</span></div><div id="mix"></div></aside></div><details id="missingPanel"><summary id="missingTitle"></summary><p id="missing" class="note"></p></details>
 <details open class="heatPanel"><summary>City-by-year heatmap</summary><p id="heatNote" class="note"></p><div class="scroll" tabindex="0" aria-label="Scrollable city-by-year heatmap"><table class="heat"><thead id="heatHead"></thead><tbody id="heatBody"></tbody></table></div></details>
 </section>

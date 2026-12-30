@@ -83,7 +83,10 @@ function snapshot(names,from,to,key,units){
  const group=allNames.filter(c=>cohort==="All cities"||atlas.cities[c].group===cohort);
  heatmap(group,from,to,key,units);
  const shared=Array.from({length:to-from+1},(_,i)=>to-i).find(yr=>group.every(c=>pointsFor(c,yr,yr,key,units).length));
- const target=mode==="common"?shared:to;
+ const candidates=Array.from({length:to-from+1},(_,i)=>to-i);
+ const coverage=yr=>group.filter(c=>pointsFor(c,yr,yr,key,units).length).length;
+ const best=candidates.reduce((a,b)=>coverage(b)>coverage(a)?b:a);
+ const target=mode==="best"?best:mode==="common"?shared:to;
  const get=c=>mode==="latest"?pointsFor(c,from,to,key,units).at(-1):target==null?null:pointsFor(c,target,target,key,units)[0];
  const picked=group.map(get).filter(Boolean).sort((a,b)=>measure(b,key,units)-measure(a,key,units)||a.city.localeCompare(b.city));
  const rate=units==="rate";const yearsUsed=[...new Set(picked.map(r=>r.year))];
@@ -112,8 +115,8 @@ function render(){
 const groupOptions=["United States","World top ten","Original peers"].map(g=>`<optgroup label="${g}">${opts(allNames.filter(c=>atlas.cities[c].group===g))}</optgroup>`).join("");
 for(const id of ["first","second","third"])el(id).innerHTML=(id==="first"?"":'<option value="">None</option>')+groupOptions;
 for(const id of ["from","through"])el(id).innerHTML=opts(years);
-const presets={home:["New York City","New Haven","","United States","both","rate"],us:["New York City","Los Angeles","Chicago","United States","both","rate"],world:["Jakarta","Dhaka","Tokyo","World top ten","t","count"],peers:["New York City","London","Toronto","Original peers","both","rate"]};
-function preset(name){const p=presets[name];["first","second","third","cohort","measure","units"].forEach((id,i)=>el(id).value=p[i]);el("from").value=2021;el("through").value=years.at(-1);el("cut").value="latest";document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===name)));render()}
+const presets={home:["New York City","New Haven","","United States","both","rate"],us:["New York City","Los Angeles","Chicago","United States","both","rate"],world:["Jakarta","Dhaka","Tokyo","World top ten","t","rate"],peers:["New York City","London","Toronto","Original peers","both","rate"]};
+function preset(name){const p=presets[name];["first","second","third","cohort","measure","units"].forEach((id,i)=>el(id).value=p[i]);el("from").value=2021;el("through").value=years.at(-1);el("cut").value="best";document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===name)));render()}
 document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>preset(b.dataset.preset));
 document.querySelectorAll("select").forEach(s=>s.onchange=()=>{if(s.id==="from"&&+el("from").value>+el("through").value)el("through").value=s.value;if(s.id==="through"&&+el("through").value<+el("from").value)el("from").value=s.value;document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed","false"));render()});
 el("coverage").innerHTML=allNames.map(c=>{const g=atlas.cities[c];return `<tr><td>${c}</td><td>${g.group}</td><td>${g.rank??"—"}</td><td>${report(g.pop)}</td><td>${g.area}</td><td>${rangeLabel(c,"h")}</td><td>${rangeLabel(c,"t")}</td></tr>`}).join("");

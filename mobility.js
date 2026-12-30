@@ -26,6 +26,16 @@ function rank(){
  $('duration').hidden=m!==0;
  $('duration').style.display=m?'none':'inline-block';
  $('dayLabel').style.display=m===2?'inline-block':'none';
+ $('cityScope').hidden=m===3;
+ if(m===3){
+   $('countLabel').style.display='none';
+   const recent=rows.slice(-3);
+   const deaths=recent.reduce((sum,r)=>sum+r[4],0);
+   const trips=recent.reduce((sum,r)=>sum+r[7],0);
+   $('answer').textContent=deaths+' reported subway murders in 2023–25, or '+(deaths*1e9/trips).toFixed(2)+' per billion MTA entries. The bars show each year separately.';
+   bars('rank',recent.map(r=>[r[0],r[6]]),true);
+   return;
+ }
  const day=$('day');
  const data=cities.map(([name,h,p])=>[name,[h*1e5/p,h,p][m]]);
  data.push(['Subway',[deaths*1e5/years,deaths,Number(day.value)][m]]);
@@ -49,6 +59,8 @@ function updateAnnualUnits(){
  if(col===4||col===5)items.push(['entry','Per billion subway entries']);
  if(col===6)items.splice(0,1,['entry','Per billion subway entries']);
  options($('annualUnits'),items);
+ if(col<=3)$('annualUnits').value='resident';
+ if(col===4)$('annualUnits').value='entry';
 }
 function plot(){
  const col=$('series').selectedIndex+1;
@@ -65,12 +77,14 @@ function plot(){
  }),unit!=='count');
 }
 function configurePeers(cycling){
+ $('surveyCheck').hidden=!cycling;
+ $('peerBasis').textContent=cycling?'The default shows the two-year death toll per resident-year, the most consistently measured denominator across these cities. For the risk of a ride, choose modeled trips and read the local survey checks above.':'The default pools three years of federally reported events and boardings. Transfers count as new boardings. Pooling reduces year-to-year swings.';
  $('railMethods').hidden=cycling;
  $('bikeMethods').hidden=!cycling;
  $('peerHeading').textContent=cycling?'Compare cycling deaths across cities':'Compare heavy-rail systems';
  options($('peerYear'),cycling?[['pool','2023–2024 pooled'],['2024','2024'],['2023','2023']]:[['pool','2023–2025 pooled'],...railYears.slice().reverse().map(y=>[y,y])]);
  const units=[['rate',cycling?'Per 100,000 residents':'Per billion boardings'],['count','Fatalities']];
- if(cycling)units.unshift(['trips','Per 100 million modeled bike trips']);
+ if(cycling)units.push(['trips','Per 100 million modeled bike trips']);
  options($('peerUnits'),units);
  renderPeers();
 }

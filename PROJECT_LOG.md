@@ -17,3 +17,6 @@
 ## December 29, 2026
 
 - The city data snapshot covers 23 places, with local-source notes and an exact 2025 New Haven road-death count of 12 people in 11 crashes. The 2021 benchmark remains accessible.
+
+## 2026-12-30 — Local travel survey checks
+Published Chicago Phase One diary calculation, NYC calibration, four peer coverage notes, conditional rate interval and reversal threshold. City snapshots open to a common calendar year with greatest coverage. Cycling defaults to pooled resident burden and subway comparisons to reported entry/boarding rates. Project naming remains on the backlog.

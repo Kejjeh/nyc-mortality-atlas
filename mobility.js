@@ -4,30 +4,85 @@ const cities=atlas.rows.filter(r=>r.year===2025 && atlas.cities[r.city].group===
 const traditional=[19,22,18,12,20,14,18,24,9,23,15,8,10,7,6,4];
 const electric=[0,0,0,0,1,1,3,2,3,5,11,11,9,23,17,17];
 const murders=[2,1,2,1,2,2,2,0,1,3,6,8,10,5,10,4];
-const entries=[639541029,759976721,1013425465,1151998158,1194866357,1281883362];
+const entries=[1604000000,1640000000,1655000000,1707555714,1751287621,1762565419,1756814800,1727366607,1680060402,1697787002,639541029,759976721,1013425465,1151998158,1194866357,1281883362];
 const rows=traditional.map((bike,i)=>{
- const year=i+2010,e=electric[i],n=entries[i-10],h=murders[i];
+ const year=i+2010,e=electric[i],n=entries[i],h=murders[i];
  return [year,bike,e,e==null?null:bike+e,h,({2018:68,2023:97})[year],n?h*1e9/n:null,n];
 });
 function bars(id,data,decimal){
  const max=Math.max(...data.map(d=>d[1]??0),1);
- $(id).innerHTML=data.map(([name,v])=>'<div class="row '+(name==='Subway'?'accent':'')+'"><span>'+name+'</span><i style="width:'+((v??0)*100/max)+'%"></i><b>'+(v==null?'—':decimal?v.toFixed(2):v.toLocaleString('en-US'))+'</b></div>').join('');
+ $(id).innerHTML=data.map(([name,v])=>'<div class="row '+(['Subway','New York City','New York City Transit'].includes(name)?'accent':'')+'"><span>'+name+'</span><i style="width:'+((v??0)*100/max)+'%"></i><b>'+(v==null?'—':decimal?v.toFixed(2):v.toLocaleString('en-US'))+'</b></div>').join('');
 }
 function rank(){
- const m=Number($('mode').value),years=entries.at(-1)*Number($('minutes').value)/525600;
+ const m=Number($('mode').value), useService=$('minutes').value==='service';
+ const {passengerMiles,trainMiles,trainHours,boardings}=nyRailService;
+ const onboardHours=passengerMiles*trainHours/trainMiles;
+ const totalHours=onboardHours+boardings*Number($('wait').value)/60;
+ const minutes=useService?totalHours*60/entries.at(-1):Number($('minutes').value);
+ const years=entries.at(-1)*minutes/525600;
+ const deaths=Number($('count').value);
+ $('waiting').style.display=m===0&&useService?'inline-block':'none';
+ $('countLabel').style.display=m===2?'none':'inline-block';
  $('duration').hidden=m!==0;
  $('duration').style.display=m?'none':'inline-block';
  $('dayLabel').style.display=m===2?'inline-block':'none';
  const day=$('day');
  const data=cities.map(([name,h,p])=>[name,[h*1e5/p,h,p][m]]);
- data.push(['Subway',[murders.at(-1)*1e5/years,murders.at(-1),Number(day.value)][m]]);
- data.sort((a,b)=>b[1]-a[1]);
- $('answer').textContent='Subway · #'+(data.findIndex(d=>d[0]==='Subway')+1)+' of '+data.length+(m===0?' at '+Math.round(years).toLocaleString('en-US')+' estimated person-years · '+(murders.at(-1)*1e5/years).toFixed(2)+' per 100,000 (modeled)':m===1?' by recorded murders':' by '+day.selectedOptions[0].text.toLowerCase()+' entries alongside city populations');
+ data.push(['Subway',[deaths*1e5/years,deaths,Number(day.value)][m]]);
+ data.sort((a,b)=>m===0?a[1]-b[1]:b[1]-a[1]);
+ if(m===0){
+   const position=1+data.filter(d=>d[1]<deaths*1e5/years).length;
+   $('answer').textContent='Subway ranks '+position+' of '+data.length+' (lowest rate first): '+(deaths*1e5/years).toFixed(2)+' homicides per 100,000 estimated person-years. '+minutes.toFixed(1)+' equivalent minutes per entry; '+Math.round(years).toLocaleString('en-US')+' estimated person-years.';
+ }else{
+   const position=data.findIndex(d=>d[0]==='Subway')+1;
+   const basis=m===1?'recorded homicides':day.selectedOptions[0].text.toLowerCase()+' entries alongside city populations';
+   $('answer').textContent='Subway ranks '+position+' of '+data.length+' by '+basis+' (highest first).';
+ }
  bars('rank',data,!m);
+}
+const options=(select,items)=>{select.replaceChildren(...items.map(([value,label])=>new Option(label,value)))};
+function updateAnnualUnits(){
+ const col=$('series').selectedIndex+1;
+ const items=[['count','Fatalities']];
+ if(col<=3)items.push(['resident','Per 100,000 residents']);
+ if(col===3)items.push(['bikeTrip','Per 100 million estimated bike trips']);
+ if(col===4||col===5)items.push(['entry','Per billion subway entries']);
+ if(col===6)items.splice(0,1,['entry','Per billion subway entries']);
+ options($('annualUnits'),items);
 }
 function plot(){
  const col=$('series').selectedIndex+1;
- bars('plot',rows.map(r=>[r[0],r[col]]),col===6);
+ const unit=$('annualUnits').value;
+ $('annualNote').textContent={count:'Annual fatalities. A dash marks a missing observation.',resident:'Annual NYC population from the city data series. A dash marks a missing count or denominator.',bikeTrip:'Both bike types combined. NYC DOT estimates trips using a multiplier on ACS commuter counts. Values are missing for 2020 and after 2023.',entry:'Annual fatalities per billion MTA subway entries where both are verified. Fatal train strikes can include people outside the fare-entry population.'}[unit];
+ bars('plot',rows.map((r,i)=>{
+   let value=r[col];
+   if(col!==6 && unit!=='count'){
+     const population=atlas.rows.find(x=>x.year===r[0]&&x.city==='New York City')?.p;
+     const denominator={resident:population,bikeTrip:cycleTripMillions[i],entry:r[7]}[unit];
+     value=value!=null&&denominator>0?value*({resident:1e5,bikeTrip:100,entry:1e9}[unit])/denominator:null;
+   }
+   return [r[0],value];
+ }),unit!=='count');
+}
+function configurePeers(cycling){
+ $('railMethods').hidden=cycling;
+ $('bikeMethods').hidden=!cycling;
+ $('peerHeading').textContent=cycling?'Compare cycling deaths across cities':'Compare heavy-rail systems';
+ options($('peerYear'),cycling?[['2024','2024'],['2023','2023']]:[['pool','2023–2025 pooled'],...railYears.slice().reverse().map(y=>[y,y])]);
+ options($('peerUnits'),[['rate',cycling?'Per 100,000 residents':'Per billion boardings'],['count','Fatalities']]);
+ renderPeers();
+}
+function renderPeers(){
+ const cycling=location.hash==='#cycling',year=$('peerYear').value,rate=$('peerUnits').value==='rate';
+ const label=cycling?'Per 100,000 residents':'Per billion boardings';
+ const results=Object.entries(cycling?cyclePeers:railPeers).map(([name,annual])=>{
+   const [deaths,denom]=year==='pool'?annual.reduce(([h,d],[v,w])=>[h+v,d+w],[0,0]):annual[Number(year)-2023];
+   return {name,deaths,denom,rate:deaths*(cycling?1e5:1e9)/denom};
+ }).sort((a,b)=>(rate?a.rate-b.rate:a.deaths-b.deaths)||a.name.localeCompare(b.name));
+ $('peerDenom').textContent=cycling?'Resident population':'Unlinked boardings';
+ $('peerRate').textContent=label;
+ $('peerTable').innerHTML=results.map(r=>'<tr><th scope="row">'+r.name+'</th><td>'+r.deaths+'</td><td>'+r.denom.toLocaleString('en-US')+'</td><td>'+r.rate.toFixed(2)+'</td></tr>').join('');
+ bars('peerChart',results.map(r=>[r.name,rate?r.rate:r.deaths]),rate);
 }
 const headers=['Year','Pedal bike','E-bike','Both bikes','Murders in transit','Train strikes (fatal)','Murders per billion entries','Entries'];
 $('records').innerHTML=[headers,...rows].map((row,i)=>'<tr>'+row.map((v,j)=>i?'<td>'+(v==null?'—':j===6?v.toFixed(2):v)+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('');
@@ -36,8 +91,10 @@ $('csv').onclick=()=>{
  a.href=URL.createObjectURL(new Blob([[headers,...rows].map(r=>r.join(',')).join('\n')],{type:'text/csv'}));
  a.download='nyc-mobility.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
-$('mode').onchange=$('minutes').onchange=$('day').onchange=rank;
-$('series').onchange=plot;
+$('mode').onchange=$('minutes').onchange=$('wait').onchange=$('count').onchange=$('day').onchange=rank;
+$('annualUnits').onchange=plot;
+$('series').onchange=()=>{updateAnnualUnits();plot()};
+$('peerYear').onchange=$('peerUnits').onchange=renderPeers;
 function showTopic(){
  const cycling=location.hash==='#cycling';
  document.title=(cycling?'Cycling on city streets':'If the subway were a city')+' | NYC Mortality Atlas';
@@ -50,7 +107,7 @@ function showTopic(){
  document.querySelectorAll('.sitehead nav a').forEach(a=>{
    if(a.hash===(cycling?'#cycling':'#subway'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
- rank();plot();
+ updateAnnualUnits();configurePeers(cycling);rank();plot();
 }
 window.addEventListener('hashchange',showTopic);
 showTopic();

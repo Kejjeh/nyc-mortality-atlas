@@ -6,6 +6,8 @@
 
 ## December 30, 2026
 
+- Added matched heavy-rail homicide counts and boarding rates for six systems, NHTSA cycling rates for 13 cities, NYC cycling trip rates, and a subway exposure model based on 2025 NYC Transit service totals. Full paid-area time remains unverified.
+
 - Integrated the earlier NYC mobility HTML into the site. The subway and cycling views share annual records and a CSV download.
 - Made the 2024 comparison among the ten largest U.S. cities the homepage benchmark. The 2025 view shows its eligible denominator. Readers can change both year and cause.
 - Documented weekday versus calendar-day ridership, annual entries, alternate homicide definitions and assumed exposure time alongside the hypothetical subway comparison. Added the verified 2025 DOT e-bike count.

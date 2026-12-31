@@ -1,8 +1,10 @@
 # Project log
 
-## Open decisions
+## Project naming
 
-- [ ] Revisit the names of the mortality, climate, hospital and real estate projects together. Choose a distinct name for each that tells readers which question it answers. Keep the current names until that review.
+- [x] Choose the four public names: How Safe Is New York City?, Climate Change, Inside New York Hospitals, and Real Estate Intelligence.
+- [x] Verify the first three live site labels now in place: [How Safe Is New York City?](https://kejjeh.github.io/nyc-mortality-atlas/), [Climate Change](https://kejjeh.github.io/real-estate-intelligence/climate.html), and [Real Estate Intelligence](https://kejjeh.github.io/real-estate-intelligence/). The existing URLs, subway ranking permalink, and planner-to-climate navigation were checked on Pages.
+- [ ] Publish Inside New York Hospitals and verify the [existing hospital directory URL](https://kejjeh.github.io/census-explorer/hospitals/). The public title is still New York Hospital Atlas. The repository write was blocked by automatic approval review.
 
 ## December 30, 2026
 

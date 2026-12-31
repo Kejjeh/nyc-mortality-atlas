@@ -3,8 +3,6 @@ const $=id=>document.getElementById(id);
 const cities=atlas.rows.filter(r=>r.year===2025 && atlas.cities[r.city].group==="United States" && r.h!=null && r.p>0).map(r=>[r.city,r.h,r.p]);
 const traditional=[19,22,18,12,20,14,18,24,9,23,15,8,10,7,6,4];
 const electric=[0,0,0,0,1,1,3,2,3,5,11,11,9,23,17,17];
-const murders=[2,1,2,1,2,2,2,0,1,3,6,8,10,5,10,4];
-const entries=[1604000000,1640000000,1655000000,1707555714,1751287621,1762565419,1756814800,1727366607,1680060402,1697787002,639541029,759976721,1013425465,1151998158,1194866357,1281883362];
 const rows=traditional.map((bike,i)=>{
  const year=i+2010,e=electric[i],n=entries[i],h=murders[i];
  return [year,bike,e,e==null?null:bike+e,h,({2018:68,2023:97})[year],n?h*1e9/n:null,n];
@@ -25,6 +23,7 @@ function rank(){
  const minutes = useService ? totalHours*60/entries.at(-1) : fixedMinutes;
  const years=entries.at(-1)*minutes/525600;
  const deaths=Number($('count').value);
+ $('nationScenario').href='national.html?period=2025&minutes='+Number(minutes.toFixed(4))+'&deaths='+deaths+'#nationRank';
  $('waiting').style.display=m===0&&useService?'inline-block':'none';
  $('countLabel').style.display=m===2?'none':'inline-block';
  $('duration').hidden=m!==0;

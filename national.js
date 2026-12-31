@@ -55,6 +55,7 @@
     const manifest=await fetchJson(roads?'roads.json':'manifest.json');
     const entries=await Promise.all(manifest.years.map(async m=>[m.year,(await fetchJson(m.file)).sort((a,b)=>roads?a[0].localeCompare(b[0])||a[1].localeCompare(b[1]):b[2]-a[2]||a[1].localeCompare(b[1]))]));
     datasets=new Map(entries.sort((a,b)=>b[0]-a[0]));
+    if(!roads) initializeNationalRanks(datasets);
     for(const year of datasets.keys())el('release').add(new Option(year,year));
     const states=new Set(entries.flatMap(([,rows])=>rows.map(r=>r[0])));
     for(const st of Array.from(states).sort())el('state').add(new Option(st,st));

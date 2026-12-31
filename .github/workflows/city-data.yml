@@ -5,7 +5,7 @@ on:
     - cron: '27 8 6 * *'
   push:
     branches: [main]
-    paths: [scripts/national_cities.py, .github/workflows/city-data.yml]
+    paths: [scripts/national_cities.py, scripts/national_roads.py, .github/workflows/city-data.yml]
 permissions:
   contents: write
 concurrency:
@@ -23,6 +23,8 @@ jobs:
       - run: pip install openpyxl==3.1.5
       - name: Fetch, normalize and validate complete releases
         run: python scripts/national_cities.py "$RUNNER_TEMP/cities" 2023 2024 2025
+      - name: Validate road crash records and reconcile totals
+        run: python scripts/national_roads.py "$RUNNER_TEMP/cities" 2023 2024
       - name: Publish validated snapshot
         shell: bash
         run: |

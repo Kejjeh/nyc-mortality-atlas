@@ -1,0 +1,20 @@
+{
+  "years": [
+    {
+      "year": 2023,
+      "source": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip",
+      "file": "road-2023-df23b13d19c4.json",
+      "sha256": "df23b13d19c46e7974c90f36ad8d30034c9582986d7a4086676ce59b21d28809",
+      "total": 41025,
+      "unassigned": 19923
+    },
+    {
+      "year": 2024,
+      "source": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/National/FARS2024NationalCSV.zip",
+      "file": "road-2024-aa365def189c.json",
+      "sha256": "aa365def189ca0c96de4702615f5ff61a8a5e0481282ffac3a4d6abcae005edb",
+      "total": 39254,
+      "unassigned": 18981
+    }
+  ]
+}

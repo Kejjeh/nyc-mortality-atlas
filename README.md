@@ -38,3 +38,9 @@ Open `index.html` directly in a modern browser. The dashboard loads local script
 
 To refresh, check the dated publications in the source registry. Add only completed years, verify the reporting unit and boundaries, and record the population source or a directly reported rate. Keep unavailable components null. Add a methodological note and mark discontinuities in `changedBasis` if the source definition changes. Check both year modes, missing-data behavior and exported values before publishing.
 
+
+### Nationwide city records
+
+The national explorer reads versioned JSON from the public city-data branch. FBI Table 8 supplies reporting-area homicide counts and populations (2023–25). FARS supplies people killed by crash location (2023–24). The explorer never joins FBI and FARS populations by city name. Within-source histories use state plus FBI city label, or state plus FARS city code. Renames or jurisdiction changes can interrupt comparability.
+
+GitHub Actions runs the city-data workflow on source changes, on the sixth of each month, or on manual dispatch. It downloads source workbooks and crash archives on an ephemeral runner, validates and aggregates all configured years, records hashes, then publishes the complete snapshot in one commit to city-data. Readers retrieve a manifest followed by hash-named files. Previous files remain available to clients holding an older manifest. Failures before publication leave the last completed snapshot available. To add a newly released year, extend the respective year list in the workflow and review coverage and definitions. No desktop scheduler, API-account secret or database service is required.

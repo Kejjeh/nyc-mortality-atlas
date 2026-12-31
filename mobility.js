@@ -18,7 +18,11 @@ function rank(){
  const {passengerMiles,trainMiles,trainHours,boardings}=nyRailService;
  const onboardHours=passengerMiles*trainHours/trainMiles;
  const totalHours=onboardHours+boardings*Number($('wait').value)/60;
- const minutes=useService?totalHours*60/entries.at(-1):Number($('minutes').value);
+ const custom = $('minutes').value === 'custom';
+ $('customClock').hidden = m !== 0 || !custom;
+ $('minuteValue').textContent = $('minuteSlider').value;
+ const fixedMinutes = custom ? Number($('minuteSlider').value) : Number($('minutes').value);
+ const minutes = useService ? totalHours*60/entries.at(-1) : fixedMinutes;
  const years=entries.at(-1)*minutes/525600;
  const deaths=Number($('count').value);
  $('waiting').style.display=m===0&&useService?'inline-block':'none';
@@ -66,7 +70,7 @@ function plot(){
  const col=$('series').selectedIndex+1;
  const unit=$('annualUnits').value;
  $('annualNote').textContent={count:'Annual fatalities. A dash marks a missing observation.',resident:'Annual NYC population from the city data series. A dash marks a missing count or denominator.',bikeTrip:'Both bike types combined. NYC DOT estimates trips using a multiplier on ACS commuter counts. Values are missing for 2020 and after 2023.',entry:'Annual fatalities per billion MTA subway entries where both are verified. Fatal train strikes can include people outside the fare-entry population.'}[unit];
- bars('plot',rows.map((r,i)=>{
+ trendChart(rows.map((r,i)=>{
    let value=r[col];
    if(col!==6 && unit!=='count'){
      const population=atlas.rows.find(x=>x.year===r[0]&&x.city==='New York City')?.p;
@@ -74,11 +78,11 @@ function plot(){
      value=value!=null&&denominator>0?value*({resident:1e5,bikeTrip:100,entry:1e9}[unit])/denominator:null;
    }
    return [r[0],value];
- }),unit!=='count');
+ }),unit);
 }
 function configurePeers(cycling){
  $('surveyCheck').hidden=!cycling;
- $('peerBasis').textContent=cycling?'The default shows the two-year death toll per resident-year, the most consistently measured denominator across these cities. For the risk of a ride, choose modeled trips and read the local survey checks above.':'The default pools three years of federally reported events and boardings. Transfers count as new boardings. Pooling reduces year-to-year swings.';
+ $('peerBasis').textContent=cycling?'The default shows the two-year death toll per resident-year, the most consistently measured denominator across these cities. For the risk of a ride, choose modeled trips and open Travel surveys to inspect the assumptions.':'The default pools three years of federally reported events and boardings. Transfers count as new boardings. Pooling reduces year-to-year swings.';
  $('railMethods').hidden=cycling;
  $('bikeMethods').hidden=!cycling;
  $('peerHeading').textContent=cycling?'Compare cycling deaths across cities':'Compare heavy-rail systems';
@@ -89,7 +93,7 @@ function configurePeers(cycling){
  renderPeers();
 }
 function renderPeers(){
- const cycling=location.hash==='#cycling',year=$('peerYear').value;
+ const cycling=activeTopic==='cycling',year=$('peerYear').value;
  const trips=$('peerUnits').value==='trips',rate=$('peerUnits').value!=='count';
  const label=trips?'Deaths / 100M modeled trips':cycling?'Per 100,000 residents':'Per billion boardings';
  $('tripEvidence').hidden=!trips;
@@ -109,7 +113,8 @@ function renderPeers(){
  $('peerRate').textContent=label;
  $('peerTable').innerHTML=results.map(r=>'<tr><th scope="row">'+r.name+'</th><td>'+r.deaths+'</td><td>'+(trips?(r.denom/1e6).toFixed(1):r.denom.toLocaleString('en-US'))+'</td><td>'+r.rate.toFixed(2)+'</td></tr>').join('');
  if(trips)$('commuterRows').innerHTML=Object.entries(bicycleCommuters).map(([city,years])=>'<tr><th scope="row">'+city+'</th>'+years.map(([n,moe])=>'<td>'+n.toLocaleString('en-US')+' ± '+moe.toLocaleString('en-US')+'</td>').join('')+'</tr>').join('');
- bars('peerChart',results.map(r=>[r.name,rate?r.rate:r.deaths]),rate);
+ if(!cycling && rate) railIntervals(results);
+ else bars('peerChart',results.map(r=>[r.name,rate?r.rate:r.deaths]),rate);
 }
 const headers=['Year','Pedal bike','E-bike','Both bikes','Murders in transit','Train strikes (fatal)','Murders per billion entries','Entries'];
 $('records').innerHTML=[headers,...rows].map((row,i)=>'<tr>'+row.map((v,j)=>i?'<td>'+(v==null?'—':j===6?v.toFixed(2):v)+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('');
@@ -122,19 +127,45 @@ $('mode').onchange=$('minutes').onchange=$('wait').onchange=$('count').onchange=
 $('annualUnits').onchange=plot;
 $('series').onchange=()=>{updateAnnualUnits();plot()};
 $('peerYear').onchange=$('peerUnits').onchange=renderPeers;
+$('minuteSlider').oninput=rank;
+const routes = {
+  annualMobility: ['subway','trends'], subway: ['subway','peers'], railEvidence: ['subway','peers'],
+  cityModel: ['subway','model'], subwayTrends: ['subway','trends'],
+  cycling: ['cycling','peers'], surveyCheck: ['cycling','survey'],
+  cyclingTrends: ['cycling','trends']
+};
+const sections = {
+  subway: [['subway','Compare systems'],['cityModel','Subway as a city'],['subwayTrends','Annual trend']],
+  cycling: [['cycling','Compare cities'],['surveyCheck','Travel surveys'],['cyclingTrends','Annual trend']]
+};
+let activeTopic;
 function showTopic(){
- const cycling=location.hash==='#cycling';
+ if(location.hash==='#main' && activeTopic) return;
+ const [topic, view] = routes[location.hash.slice(1)] || routes.subway;
+ const cycling = topic === 'cycling';
+ const changed = activeTopic !== topic;
+ activeTopic = topic;
  document.title=(cycling?'Cycling on city streets':'How safe is the NYC subway?')+' | NYC Mortality Atlas';
- $('subway').hidden=cycling;
+ $('subwayIntro').hidden=cycling;
  $('cycling').hidden=!cycling;
- $('annualHeading').textContent=cycling?'Bicycle deaths by year':'Subway deaths by year';
- const select=$('series');
- Array.from(select.options).forEach((o,i)=>{o.hidden=cycling?i>2:i<3;o.disabled=o.hidden});
- select.selectedIndex=cycling?2:5;
+ $('unitGuide').hidden=cycling;
+ $('topicNav').innerHTML=sections[topic].map(([id,name])=>
+   '<a href="#'+id+'"'+(routes[id][1]===view?' aria-current="page"':'')+'>'+name+'</a>').join('');
  document.querySelectorAll('.sitehead nav a').forEach(a=>{
-   if(a.hash===(cycling?'#cycling':'#subway'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+   if(a.hash==='#'+topic)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
- updateAnnualUnits();configurePeers(cycling);rank();plot();
+ if(changed){
+   $('annualHeading').textContent=cycling?'Bicycle deaths by year':'Subway deaths by year';
+   const select=$('series');
+   Array.from(select.options).forEach((o,i)=>{o.hidden=cycling?i>2:i<3;o.disabled=o.hidden});
+   select.selectedIndex=cycling?2:5;
+   updateAnnualUnits();configurePeers(cycling);rank();plot();
+ }
+ if(location.hash==='#railEvidence') $('federalNotes').open=true;
+ $('cityModel').hidden=view!=='model';
+ $('surveyCheck').hidden=view!=='survey';
+ $('peerPanel').hidden=view!=='peers';
+ $('annualMobility').hidden=view!=='trends';
 }
 window.addEventListener('hashchange',showTopic);
 showTopic();

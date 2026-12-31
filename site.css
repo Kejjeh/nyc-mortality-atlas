@@ -62,3 +62,40 @@ body { background:var(--paper); color:var(--ink); }
 
 #surveyCheck table { width: 100%; min-width: 0; }
 #surveyCheck th, #surveyCheck td, #surveyCheck caption { white-space: normal; overflow-wrap: anywhere; text-align: left; vertical-align: top; }
+[hidden] { display:none !important; }
+.skip { position:absolute; top:0; left:0; z-index:20; padding:12px; background:white; transform:translateY(-125%); }
+.skip:focus { transform:none; }
+.viewnav { display:flex; flex-wrap:wrap; gap:5px; margin:12px 0; padding:5px; background:#dce5d9; border-radius:10px; width:fit-content; }
+.viewnav a { display:inline-block; padding:10px 14px; color:var(--ink); font-weight:650; border-radius:7px; }
+.viewnav a[aria-current] { color:#fff; background:#184849; }
+.unitGuide { margin-bottom:16px; max-width:80ch; }
+.bikeIntro .audit { color:#f4eee0; font-size:.92rem; }
+.bikeIntro .audit a { color:#dcf2bd; }
+.intervalrow { display:grid; grid-template-columns:minmax(6rem,1.2fr) minmax(5rem,3fr) minmax(5.3rem,1fr); gap:14px; align-items:center; padding:9px 0; font-variant-numeric:tabular-nums; border-bottom:1px solid var(--rule); }
+.intervalrow.highlight { color:#963e1b; font-weight:bold; }
+.intervalrow small { display:block; margin:0; font-size:.78rem; }
+.intervaltrack { position:relative; background:#e1e6dc; height:1px; }
+.intervaltrack i { position:absolute; top:-2px; height:5px; background:#76958a; border-radius:9px; }
+.intervaltrack b { position:absolute; transform:translate(-50%,-50%); width:11px; height:11px; border-radius:50%; background:#164746; }
+.highlight .intervaltrack b { background:#b44f27; }
+.intervalrow.axis { border:0; padding:0; font-size:.75rem; }
+.intervalrow.axis span:nth-child(2) { display:flex; justify-content:space-between; }
+.trendgraphic { width:100%; max-width:900px; display:block; background:#f5f7ef; border-radius:8px; }
+.trendgraphic text { fill:#36544b; font:15px system-ui; }
+.trendgraphic circle { fill:#164746; }
+.trendline { stroke:#397667; stroke-width:3; }
+.gridline { stroke:#cad5c8; stroke-width:1; }
+#customClock input { display:block; width:min(19rem,75vw); accent-color:#226456; }
+#minuteValue { font-variant-numeric:tabular-nums; font-weight:bold; }
+@media(max-width:600px){.intervalrow{gap:8px;font-size:.86rem}.viewnav a{padding:9px 8px}.trendgraphic text{font-size:20px}}
+.shareview { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:8px 0 14px; }
+.shareview button { background:transparent; color:#245a50; border:1px solid #9aaea1; padding:6px 11px; border-radius:6px; font:600 .82rem system-ui; cursor:pointer; }
+.shareview input { width:min(100%,34rem); }
+.railhero { grid-template-columns:minmax(0,1.65fr) minmax(180px,.8fr); }
+.railhero h1 { font-size:clamp(2.3rem,5vw,4rem); }
+.railhero .heroStat strong { font-size:clamp(3.3rem,7vw,6.6rem); }
+.railhero .heroStat small { color:#e1eee3; }
+@media(max-width:750px){.railhero{grid-template-columns:1fr;gap:8px}.railhero .heroStat{padding:12px 0 0}.railhero .heroStat strong{display:inline;margin-right:8px;font-size:2.7rem}}
+.viewnav { position:sticky; top:4px; z-index:3; box-shadow:0 1px 3px #13332b25; }
+.mobility section[id] { scroll-margin-top:65px; }
+@media(pointer:coarse){.viewnav a,.sitehead nav a,.shareview button { min-height:44px;display:inline-flex;align-items:center; }}

@@ -26,3 +26,6 @@ Rechecked all 18 rail agency-years against federal records, compared five peers 
 
 ## 2026-12-30 — Independent subway timing and cycling survey variance
 Checked NYC DOT diary timing boundaries, published wait-inclusive commute assumptions and historical regional survey. Added household-clustered daily trip and commuter-factor intervals and propagated exposure and death-count uncertainty in a two-city scenario.
+
+## 2026-12-30 — Visitor navigation and chart redesign
+Prioritized rail peers, split modeled rank and trends into linked views, added rate intervals, annual line charts with missing-data gaps, a custom timing slider, shareable filters, and a cross-topic sources guide.

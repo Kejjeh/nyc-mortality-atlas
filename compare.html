@@ -5,13 +5,13 @@
 <title>City mortality trends · NYC Mortality Atlas</title>
 <meta name="description" content="Compare city homicide and road deaths over time across the largest US and world cities, New Haven, London and Toronto. Explore annual counts, rates and original sources.">
 <link rel="stylesheet" href="atlas.css?v=20261229">
-<script defer src="data.js?v=20261229"></script><script defer src="atlas.js?v=survey2"></script>
-<link rel="stylesheet" href="site.css?v=3"></head>
-<body>
-<header class="sitehead"><div class="wrap mast"><a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">↗</span>NYC Mortality Atlas</a><nav aria-label="Primary"><a href="index.html">Overview</a><a href="compare.html" aria-current="page">City comparisons</a><a href="nyc-mobility.html#subway">Subway</a><a href="nyc-mobility.html#cycling">Cycling</a><a href="compare.html#records">Sources</a></nav></div></header>
-<main class="wrap">
+<script defer src="data.js?v=20261229"></script><script defer src="atlas.js?v=survey2"></script><script defer src="share-view.js?v=1"></script>
+<link rel="stylesheet" href="site.css?v=ux1"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="sitehead"><div class="wrap mast"><a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">↗</span>NYC Mortality Atlas</a><nav aria-label="Primary"><a href="index.html">Overview</a><a href="nyc-mobility.html#subway">Subway</a><a href="compare.html" aria-current="page">City comparisons</a><a href="nyc-mobility.html#cycling">Cycling</a><a href="sources.html">Sources &amp; methods</a></nav></div></header>
+<main id="main" class="wrap">
 <section class="intro"><div class="kicker">CITY COMPARISONS <span></span> DECEMBER 2026</div><h1>Homicide &amp; road deaths</h1><p>Compare the two causes city by city, from New Haven to the world’s largest urban areas.</p></section>
-<nav class="sectionnav" aria-label="Comparison sections"><a href="#compare">Trends</a><a href="#snapshot">Rankings &amp; heatmap</a><a href="#records">Annual data</a><a href="#methods">Methods</a><a href="baseline.html">2021 benchmark</a></nav><section class="panel" id="compare"><div class="titleline"><h2>Compare trends</h2><span id="spanYears"></span></div>
+<nav class="sectionnav" aria-label="Comparison sections"><a href="#compare">Trends</a><a href="#snapshot">Rankings &amp; heatmap</a><a href="#records">Annual data</a><a href="#methods">Methods</a><a href="baseline.html">2021 benchmark</a></nav><div class="shareview"><button id="shareView" type="button">Copy link to this view</button><span id="shareStatus" role="status"></span><input id="shareFallback" aria-label="Copy this comparison URL" readonly hidden></div><section class="panel" id="compare"><div class="titleline"><h2>Compare trends</h2><span id="spanYears"></span></div>
 <div class="presets" aria-label="City comparisons"><button data-preset="home">NYC &amp; New Haven</button><button data-preset="us">Largest U.S. cities</button><button data-preset="world">Largest world cities</button><button data-preset="peers">London &amp; Toronto</button></div>
 <div class="cityselect"><label><i class="swatch a"></i>First city<select id="first"></select></label><label><i class="swatch b"></i>Second city<select id="second"></select></label><label><i class="swatch c"></i>Third city<select id="third"></select></label></div>
 <div class="toolbar"><label>Measure<select id="measure"><option value="both">Homicide + road deaths</option><option value="h">Homicide</option><option value="t">Road deaths</option></select></label><label>Units<select id="units"><option value="rate">Per 100,000 residents</option><option value="count">Reported count</option></select></label><label>From<select id="from"></select></label><label>Through<select id="through"></select></label></div>

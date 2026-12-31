@@ -1,0 +1,29 @@
+{
+  "checked": "2026-12-31",
+  "years": [
+    {
+      "year": 2023,
+      "sourceKey": "cius/2023/offenses-known-to-le-2023.zip",
+      "workbook": "Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2023.xlsx",
+      "sha256": "f5c985d3a92a3164a125afc284255de63e38960e3bde4e0e7dfbeaba3e4597c0",
+      "excluded": 1,
+      "file": "cities-2023-f5c985d3a92a.json"
+    },
+    {
+      "year": 2024,
+      "sourceKey": "cius/2024/offenses-known-to-le-2024.zip",
+      "workbook": "CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2024.xlsx",
+      "sha256": "0e32917c588b0ce448559b0b3666b55096688ccb252a235093ef71913d5a0fdc",
+      "excluded": 1,
+      "file": "cities-2024-0e32917c588b.json"
+    },
+    {
+      "year": 2025,
+      "sourceKey": "cius/2025/offenses-known-to-le-2025.zip",
+      "workbook": "CIUS_Table_8_Offenses_Known_to_Law_Enforcement_by_State_by_City_2025.xlsx",
+      "sha256": "5b19facaa60eba257b186902d35410b1aaf5cd9207c3555bb1123fda5cb36723",
+      "excluded": 1,
+      "file": "cities-2025-5b19facaa60e.json"
+    }
+  ]
+}

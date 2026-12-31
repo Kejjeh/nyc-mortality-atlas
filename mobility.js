@@ -47,6 +47,8 @@ function rank(){
  if(m===0){
    const position=1+data.filter(d=>d[1]<deaths*1e5/years).length;
    $('answer').textContent='Subway ranks '+position+' of '+data.length+' (lowest rate first): '+(deaths*1e5/years).toFixed(2)+' homicides per 100,000 estimated person-years. '+minutes.toFixed(1)+' equivalent minutes per entry; '+Math.round(years).toLocaleString('en-US')+' estimated person-years.';
+   const below=data.filter(d=>d[0]!=='Subway' && d[1]<deaths*1e5/years).map(d=>d[0]);
+   $('answer').textContent+=' '+(below.length?'Cities with lower rates here: '+below.join(', ')+'.':'No comparison city has a lower point estimate here.');
  }else{
    const position=data.findIndex(d=>d[0]==='Subway')+1;
    const basis=m===1?'recorded homicides':day.selectedOptions[0].text.toLowerCase()+' entries alongside city populations';

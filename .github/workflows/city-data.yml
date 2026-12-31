@@ -1,0 +1,43 @@
+name: Refresh FBI city tables
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 8 6 * *'
+  push:
+    branches: [main]
+    paths: [scripts/national_cities.py, .github/workflows/city-data.yml]
+permissions:
+  contents: write
+concurrency:
+  group: national-city-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - name: Fetch, normalize and validate complete releases
+        run: python scripts/national_cities.py "$RUNNER_TEMP/cities" 2023 2024 2025
+      - name: Publish validated snapshot
+        shell: bash
+        run: |
+          set -eu
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin city-data; then
+            git fetch origin city-data
+            git switch -c city-data FETCH_HEAD
+          else
+            git switch --orphan city-data
+          fi
+          cp "$RUNNER_TEMP"/cities/*.json .
+          git add -- '*.json'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh validated FBI Table 8 snapshots'
+            git push origin HEAD:city-data
+          fi

@@ -1,4 +1,4 @@
-# NYC Mortality Atlas
+# How Safe Is New York City?
 
 [Open the safety overview](https://kejjeh.github.io/nyc-mortality-atlas/) · [City trends](https://kejjeh.github.io/nyc-mortality-atlas/compare.html) · [Subway](https://kejjeh.github.io/nyc-mortality-atlas/nyc-mobility.html#subway) · [Cycling](https://kejjeh.github.io/nyc-mortality-atlas/nyc-mobility.html#cycling) · [Project log](PROJECT_LOG.md) · [Open the original 2021 benchmark](https://kejjeh.github.io/nyc-mortality-atlas/baseline.html)
 

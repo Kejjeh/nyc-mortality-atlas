@@ -146,7 +146,7 @@ function showTopic(){
  const cycling = topic === 'cycling';
  const changed = activeTopic !== topic;
  activeTopic = topic;
- document.title=(cycling?'Cycling on city streets':'How safe is the NYC subway?')+' | NYC Mortality Atlas';
+ document.title=(cycling?'Cycling on city streets':'How safe is the NYC subway?')+' | How Safe Is New York City?';
  $('subwayIntro').hidden=cycling;
  $('cycling').hidden=!cycling;
  $('unitGuide').hidden=cycling;
